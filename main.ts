@@ -59,6 +59,12 @@ function validate(line: string): string {
     throw new Error("Entry has leading or trailing whitespace.");
   }
 
+  // Tabs or double spaces would render as gaps in the judge's
+  // one-line view, so refuse them here rather than ship a typo.
+  if (/\t| {2}/.test(line)) {
+    throw new Error("Entry must use single spaces only.");
+  }
+
   return line;
 }
 
